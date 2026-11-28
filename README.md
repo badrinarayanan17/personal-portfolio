@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Badrinarayanan Srinivasan · Portfolio
 
-## Getting Started
+Personal site built with **Next.js 16 (App Router) + TypeScript + Tailwind CSS 4**, ready for Vercel.
 
-First, run the development server:
+## ✏️ Updating the site
+
+Almost everything lives in **one file: [`src/content/profile.ts`](src/content/profile.ts)**.
+
+| Want to… | Edit in `profile.ts` |
+| --- | --- |
+| Change the hero headline / typed lines | `headline`, `terminalLines` |
+| Update "Who I am" / "What I'm doing now" | `whoIAm`, `whatImDoing.items` |
+| Add a new workshop | add an entry to `workshops.past` (newest first) |
+| Add student feedback | add `{ quote, name, role }` to `testimonials` |
+| Update education | `education` |
+| Change contact email / socials | `contact.email`, `socials` |
+
+Leave any text as `""` to hide it. Put photos in `public/images/` and reference them as `"/images/your-photo.jpg"`.
+
+Commit and push to GitHub, and Vercel redeploys automatically in about a minute.
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev       # http://localhost:3000
+npm run build     # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deploy (one-time)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Push this repo to GitHub.
+2. Go to <https://vercel.com/new>, import the repo, keep the defaults, click **Deploy**.
+3. Copy your live URL into `seo.siteUrl` in `profile.ts` (used for link previews).
+4. Optional: add a custom domain in Vercel → Project → Settings → Domains.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Brand
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Colours: ink `#111111`, sun yellow `#f5b700`, paper `#fbfaf7`
+- Fonts: Gloock (headlines), Figtree (text), JetBrains Mono (terminal line), Caveat (hand note)
+- Assets in `public/images/` come from the LinkedIn/YouTube banner set.
