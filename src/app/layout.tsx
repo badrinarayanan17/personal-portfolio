@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Gloock, Figtree, JetBrains_Mono, Caveat } from "next/font/google";
 import { profile } from "@/content/profile";
+import { asset } from "@/lib/asset";
 import "./globals.css";
 
 const display = Gloock({ variable: "--font-display", weight: "400", subsets: ["latin"] });
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
     type: "profile",
   },
   twitter: { card: "summary_large_image", images: ["/images/og.png"] },
-  icons: { icon: "/images/monogram.png" },
+  icons: { icon: asset("/images/monogram.png") },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

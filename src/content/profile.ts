@@ -111,19 +111,19 @@ export const profile = {
   ] as { quote: string; name: string; role: string }[],
 
   // ── EDUCATION ─────────────────────────────────────────────
-  // TODO: replace with your real details from LinkedIn.
+  // Newest first. Add more entries in the same shape.
   education: [
     {
-      degree: "Degree, Major (add from LinkedIn)",
-      school: "University / College name",
-      years: "YYYY – YYYY",
+      degree: "Master's in Artificial Intelligence & Machine Learning",
+      school: "Christ University, Bangalore",
+      years: "2023 – 2025",
       note: "",
     },
   ],
 
   // ── CONTACT & SOCIALS ─────────────────────────────────────
   contact: {
-    email: "", // TODO: your workshop enquiry email, e.g. "you@example.com"
+    email: "badrisrp3836@gmail.com",
     ctaTitle: "Let's bring AI to your campus",
     ctaText:
       "Want an AI workshop, a talk, or a podcast guest? Drop me an email and I'll get back to you.",
@@ -141,7 +141,8 @@ export const profile = {
     title: "Badrinarayanan Srinivasan · AI Engineer & Public Speaker",
     description:
       "AI engineer, public speaker at Toastmasters International, content creator and university AI workshop host based in Bangalore.",
-    siteUrl: "https://example.vercel.app", // update after deploying
+    // Your live site address (used for link previews on LinkedIn, WhatsApp, X…)
+    siteUrl: "https://badrinarayanan17.github.io/personal-portfolio",
   },
 };
 

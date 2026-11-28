@@ -2,6 +2,7 @@ import Image from "next/image";
 import { profile } from "@/content/profile";
 import { Icon } from "@/components/Icon";
 import { Terminal } from "@/components/Terminal";
+import { asset } from "@/lib/asset";
 
 const socialLabels: Record<string, string> = {
   linkedin: "LinkedIn",
@@ -30,7 +31,7 @@ function Nav() {
     <header className="sticky top-0 z-50 border-b border-ink/5 bg-paper/80 backdrop-blur-md">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 sm:px-8">
         <a href="#top" className="flex items-center gap-3" aria-label="Home">
-          <Image src="/images/monogram.png" alt="" width={40} height={40} className="h-10 w-10" priority />
+          <Image src={asset("/images/monogram.png")} alt="" width={40} height={40} className="h-10 w-10" priority />
           <span className="hidden font-display text-lg sm:inline">{profile.name}</span>
         </a>
         <div className="flex items-center gap-1 text-sm sm:gap-2">
@@ -93,7 +94,7 @@ function Hero() {
           <div className="absolute inset-x-[8%] bottom-0 top-[18%] rounded-t-full bg-sun" aria-hidden />
           <div className="absolute inset-x-[8%] bottom-0 top-[18%] rounded-t-full border-2 border-ink translate-x-3 -translate-y-3" aria-hidden />
           <Image
-            src={profile.headshot}
+            src={asset(profile.headshot)}
             alt={`Portrait of ${profile.name}`}
             width={900}
             height={1574}
@@ -191,7 +192,7 @@ function Workshops() {
         <div className="space-y-4">
           {workshops.past.map((w) => (
             <article key={w.name} className="relative overflow-hidden rounded-3xl border-2 border-ink bg-white p-7 shadow-[8px_8px_0_0_#f5b700]">
-              {w.image && <Image src={w.image} alt={w.name} width={800} height={450} className="mb-5 rounded-xl object-cover" />}
+              {w.image && <Image src={asset(w.image)} alt={w.name} width={800} height={450} className="mb-5 rounded-xl object-cover" />}
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-sub">Latest workshop · {w.date}</p>
               <h3 className="mt-2 font-display text-3xl">{w.name}</h3>
               <p className="mt-1 flex items-center gap-1.5 text-sm text-sub">
@@ -231,18 +232,21 @@ function Workshops() {
 function Education() {
   return (
     <section id="education" className="border-y border-ink/10 bg-white">
-      <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
-        <SectionLabel n="04">Education</SectionLabel>
-        <div className="grid gap-5 md:grid-cols-2">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-24 sm:px-8 lg:grid-cols-[1fr_1.4fr] lg:items-start">
+        <div>
+          <SectionLabel n="04">Education</SectionLabel>
+          <h2 className="font-display text-4xl leading-[1.05] sm:text-5xl">Where I studied</h2>
+        </div>
+        <div className="space-y-4">
           {profile.education.map((e) => (
-            <div key={e.degree + e.school} className="flex gap-5 rounded-3xl border border-ink/10 p-7">
+            <div key={e.degree + e.school} className="flex gap-5 rounded-3xl border border-ink/10 p-7 transition hover:border-ink/30">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-ink text-sun">
                 <Icon name="cap" className="h-6 w-6" />
               </div>
-              <div>
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-sub">{e.years}</p>
-                <h3 className="mt-1 text-xl font-semibold">{e.degree}</h3>
-                <p className="text-sub">{e.school}</p>
+              <div className="min-w-0">
+                <p className="inline-block rounded-full bg-sun-soft px-3 py-1 font-mono text-xs tracking-wide">{e.years}</p>
+                <h3 className="mt-3 font-display text-2xl leading-tight sm:text-3xl">{e.degree}</h3>
+                <p className="mt-1 text-sub">{e.school}</p>
                 {e.note && <p className="mt-2 text-sm text-sub">{e.note}</p>}
               </div>
             </div>
